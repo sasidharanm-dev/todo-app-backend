@@ -1,0 +1,33 @@
+version: "3.8"
+
+# This file spins up MySQL and Redis locally with one command, so you
+# don't have to install and configure them by hand. Run:
+#   docker compose up -d
+# then start the Spring Boot app separately (mvn spring-boot:run).
+#
+# This is the *minimum* Docker usage for local development convenience.
+# It is NOT the same as containerizing your own application (see the
+# roadmap PDF for that step, which is a separate, later skill to add).
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: todo-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: your_mysql_password
+      MYSQL_DATABASE: todo_app
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  redis:
+    image: redis:7-alpine
+    container_name: todo-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
+volumes:
+  mysql_data:
